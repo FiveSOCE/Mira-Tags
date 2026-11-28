@@ -1,15 +1,15 @@
 # MiraTags
 
-## Version-specific downloads
+## Downloads and compatibility
 
-| Paper version | Java | JAR | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download legacy JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
-| **1.21.11–26.2** | 21 baseline; server may require Java 25 | `MiraTags_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/compat-modern-1.21.11-26.2/MiraTags_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraTags_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/compat-modern-1.21.11-26.2/MiraTags_1.21.11-26.2.jar) |
 
-Both named JAR assets have been published following successful CI builds. **Intermediate versions 1.19–1.21.10 and in-game integration are not yet certified.** Use the matching MiraCore version.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Tags/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Tags/tree/main) · [All releases](https://github.com/FiveSOCE/Mira-Tags/releases)
+[Legacy source](https://github.com/FiveSOCE/Mira-Tags/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Tags) · [All releases](https://github.com/FiveSOCE/Mira-Tags/releases)
 
 ## Requirements and integrations
 
@@ -109,3 +109,9 @@ Before applying an active tag, MiraTags now checks the player's LuckPerms suffix
 - if another system removes or changes the expected suffix later, MiraTags can repair it on a future reconciliation pass
 
 This removes repeated LuckPerms command spam while keeping timed-tag cleanup and state repair working.
+
+## Dependencies and installation
+
+- **Required:** MiraCore, LuckPerms; matching Paper version and Java runtime.
+- **Optional integrations:** MiraCosmetics.
+- Back up plugin data, remove old JARs, and restart after installing the appropriate release.
