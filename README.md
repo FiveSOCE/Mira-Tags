@@ -5,10 +5,10 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Modern release — awaiting verification](https://github.com/FiveSOCE/Valkyria-Tags/releases) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Download modern ValkyriaTags JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaTags_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaTags modern build is pending CI and a verified release asset; Paper 26.3 in-game compatibility remains unverified. Legacy 1.18.2 Mira JARs are unchanged.
+**Build status:** ValkyriaTags passed the configured modern compilation jobs and its renamed release asset was downloaded and verified in CI. In-game testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
