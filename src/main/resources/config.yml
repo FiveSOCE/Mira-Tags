@@ -1,5 +1,5 @@
 luckperms:
-  # MiraTags always applies the selected tag as a LuckPerms suffix at weight 0.
+  # ValkyriaTags always applies the selected tag as a LuckPerms suffix at weight 0.
   # This value is informational and intentionally fixed.
   suffix-priority: 0
 
