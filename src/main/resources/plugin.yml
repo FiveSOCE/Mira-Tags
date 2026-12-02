@@ -30,3 +30,13 @@ permissions:
   miratags.admin:
     description: Allows ValkyriaTags administration commands.
     default: op
+  valkyriatags.use:
+    description: Project Valkyria permission compatibility alias.
+    default: true
+    children:
+      miratags.use: true
+  valkyriatags.admin:
+    description: Project Valkyria permission compatibility alias.
+    default: op
+    children:
+      miratags.admin: true
