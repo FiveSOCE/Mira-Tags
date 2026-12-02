@@ -21,7 +21,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 
-public final class MiraTagsPlugin extends JavaPlugin {
+public class MiraTagsPlugin extends JavaPlugin {
     private MiraCore core;
     private TagRegistry registry;
     private PlayerTagDataService playerData;
@@ -33,6 +33,7 @@ public final class MiraTagsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraTags");
         saveDefaultConfig();
         if (!new File(getDataFolder(), "tags.yml").exists()) saveResource("tags.yml", false);
 
@@ -46,7 +47,7 @@ public final class MiraTagsPlugin extends JavaPlugin {
         milestones = new MilestoneTagService(this, core, registry, playerData, tagService);
         api = new MiraTagsApiImpl(this, registry, playerData, tagService);
 
-        core.modules().register(this, "MiraTags");
+        core.modules().register(this, "ValkyriaTags");
         core.services().register(MiraTagsApi.class, api);
 
         getServer().getPluginManager().registerEvents(new TagMenuListener(this, menus, registry, playerData, tagService), this);
@@ -54,7 +55,7 @@ public final class MiraTagsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new TagCreationListener(creation), this);
 
         PluginCommand tagsCommand = getCommand("tags");
-        PluginCommand adminCommand = getCommand("miratags");
+        PluginCommand adminCommand = getCommand("valkyriatags");
         PluginCommand timedCommand = getCommand("mtagtime");
         if (tagsCommand == null || adminCommand == null || timedCommand == null) {
             core.modules().setHealth(this, ModuleHealth.UNHEALTHY, "MiraTags commands missing from plugin.yml");
@@ -75,7 +76,7 @@ public final class MiraTagsPlugin extends JavaPlugin {
 
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Tags, milestone achievements, seasonal tags and timed ownership ready");
-        getLogger().info("MiraTags v" + getPluginMeta().getVersion() + " enabled with " + registry.enabledTags().size() + " enabled tag(s).");
+        getLogger().info("ValkyriaTags v" + getPluginMeta().getVersion() + " enabled with " + registry.enabledTags().size() + " enabled tag(s).");
     }
 
     @Override
