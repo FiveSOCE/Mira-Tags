@@ -1,6 +1,7 @@
-name: MiraTags
+name: ValkyriaTags
+provides: [MiraTags]
 version: 0.1.9
-main: com.mira.tags.MiraTagsPlugin
+main: com.valkyria.tags.ValkyriaTagsPlugin
 api-version: '1.21'
 authors: [FiveS]
 description: GUI-first tags with milestone achievements, seasonal unlocks and timed ownership.
@@ -12,10 +13,10 @@ commands:
     description: Open the MiraTags selector.
     usage: /tags
     permission: miratags.use
-  miratags:
-    description: MiraTags administration and diagnostics.
+  valkyriatags:
+    description: ValkyriaTags administration and diagnostics.
     usage: /miratags <create|add|delete|grant|revoke|clear|list|reload|test|help>
-    aliases: [mtags, mtag]
+    aliases: [miratags, mtags, mtag]
     permission: miratags.admin
   mtagtime:
     description: Grant a tag for a limited duration.
@@ -27,5 +28,5 @@ permissions:
     description: Allows opening and using the tags GUI.
     default: true
   miratags.admin:
-    description: Allows MiraTags administration commands.
+    description: Allows ValkyriaTags administration commands.
     default: op
