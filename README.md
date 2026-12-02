@@ -1,18 +1,18 @@
-# MiraTags
+# ValkyriaTags
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraTags_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Tags/releases/download/compat-modern-1.21.11-26.2/MiraTags_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Modern release — awaiting verification](https://github.com/FiveSOCE/Valkyria-Tags/releases) |
 
 
-**Build status:** Download links above identify published version-specific artifacts where available. Where only GitHub Actions or Releases is listed, a direct version-specific JAR has not been verified. Compilation does not establish in-game compatibility; intermediate versions 1.19–1.21.10 are not verified unless specifically documented.
+**Build status:** ValkyriaTags modern build is pending CI and a verified release asset; Paper 26.3 in-game compatibility remains unverified. Legacy 1.18.2 Mira JARs are unchanged.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Tags/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Tags) · [All releases](https://github.com/FiveSOCE/Mira-Tags/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Tags/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Tags) · [All releases](https://github.com/FiveSOCE/Valkyria-Tags/releases)
 
 ## Requirements and integrations
 
@@ -112,6 +112,15 @@ Before applying an active tag, MiraTags now checks the player's LuckPerms suffix
 - if another system removes or changes the expected suffix later, MiraTags can repair it on a future reconciliation pass
 
 This removes repeated LuckPerms command spam while keeping timed-tag cleanup and state repair working.
+
+## Project Valkyria rebrand
+
+- Modern Paper plugin identity: `ValkyriaTags`; old dependency identity `MiraTags` remains available through `provides`.
+- Staged entrypoint under `com.valkyria`, with legacy Java classes retained for compiled cross-plugin compatibility.
+- At first startup, files from `plugins/MiraTags/` are copied into `plugins/ValkyriaTags/` only if missing; originals remain untouched.
+- The modern release artifact is `ValkyriaTags_1.21.11-26.3.jar`, and the CI workflow will add a direct README download link only after verifying the published asset.
+- Original 1.18.2 binary downloads are historical Mira builds and are not relabelled as Valkyria.
+- Back up plugin data and test migration on a staging server; do not load both plugin identities at once.
 
 ## Dependencies and installation
 
