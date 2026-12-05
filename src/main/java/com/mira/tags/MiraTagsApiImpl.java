@@ -41,7 +41,7 @@ public final class MiraTagsApiImpl implements MiraTagsApi {
     public boolean grant(UUID playerId, String tagId) {
         Optional<TagDefinition> tag = registry.find(tagId);
         if (tag.isEmpty()) return false;
-        boolean changed = playerData.grant(playerId, tag.get().id());
+        boolean changed = tagService.grant(playerId, tag.get().id());
         Player player = Bukkit.getPlayer(playerId);
         if (player != null && player.isOnline()) tagService.applyActive(player);
         return changed;
@@ -51,7 +51,7 @@ public final class MiraTagsApiImpl implements MiraTagsApi {
     public boolean revoke(UUID playerId, String tagId) {
         Optional<TagDefinition> tag = registry.find(tagId);
         if (tag.isEmpty()) return false;
-        boolean changed = playerData.revoke(playerId, tag.get().id());
+        boolean changed = tagService.revoke(playerId, tag.get().id());
         Player player = Bukkit.getPlayer(playerId);
         if (player != null && player.isOnline()) {
             tagService.applyActive(player);

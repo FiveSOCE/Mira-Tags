@@ -69,7 +69,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaTags v0.1.9" --notes "Compatibility release: one JAR supporting Paper/Minecraft 1.21.11 through 26.3. CI verifies both API endpoints; production bytecode remains Java 21 compatible."
+            gh release create "$TAG" "$JAR" --target "${{ github.sha }}" --title "ValkyriaTags v0.1.10" --notes "Compatibility release: one JAR supporting Paper/Minecraft 1.21.11 through 26.3. CI verifies both API endpoints; production bytecode remains Java 21 compatible."
           fi
       - name: Verify published Valkyria JAR
         if: success() && github.ref == 'refs/heads/main'
@@ -82,6 +82,7 @@ jobs:
           mkdir -p verified-release
           gh release download "$TAG" --pattern "$JAR" --dir verified-release --clobber
           test -s "verified-release/$JAR"
+          cmp "build/libs/$JAR" "verified-release/$JAR"
           sha256sum "verified-release/$JAR"
       - name: Publish README direct link after JAR verification
         if: success() && github.ref == 'refs/heads/main'

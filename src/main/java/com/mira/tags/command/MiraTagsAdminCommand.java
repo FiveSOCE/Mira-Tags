@@ -127,11 +127,11 @@ public final class MiraTagsAdminCommand implements CommandExecutor, TabCompleter
             core.messages().send(sender, "&cUnknown tag: " + args[2]);
             return;
         }
-        boolean changed = playerData.grant(target.getUniqueId(), tag.id());
+        boolean changed = tagService.grant(target.getUniqueId(), tag.id());
         if (changed) CosmeticsBridge.play(target, "tag_unlock");
         core.messages().send(sender, changed
                 ? "&aGranted &f" + tag.id() + " &ato &f" + target.getName() + "&a."
-                : "&e" + target.getName() + " already owns the internal grant for " + tag.id() + ".");
+                : "&e" + target.getName() + " already owns or could not save the direct permission for " + tag.id() + ".");
     }
 
     private void revoke(CommandSender sender, String[] args) {
@@ -149,11 +149,11 @@ public final class MiraTagsAdminCommand implements CommandExecutor, TabCompleter
             core.messages().send(sender, "&cUnknown tag: " + args[2]);
             return;
         }
-        boolean changed = playerData.revoke(target.getUniqueId(), tag.id());
+        boolean changed = tagService.revoke(target.getUniqueId(), tag.id());
         tagService.applyActive(target);
         core.messages().send(sender, changed
-                ? "&aRevoked the internal grant for &f" + tag.id() + " &afrom &f" + target.getName() + "&a."
-                : "&e" + target.getName() + " did not have an internal grant for " + tag.id() + ".");
+                ? "&aRevoked the direct permission for &f" + tag.id() + " &afrom &f" + target.getName() + "&a."
+                : "&e" + target.getName() + " did not have or could not remove a direct permission for " + tag.id() + ".");
     }
 
     private void clear(CommandSender sender, String[] args) {
@@ -209,7 +209,7 @@ public final class MiraTagsAdminCommand implements CommandExecutor, TabCompleter
         core.messages().send(sender, "&7Alias: &f/mtags add <Tag Name>");
         core.messages().send(sender, "&f/mtags delete <tag> &7- permanently delete a tag and clean MiraTags player data");
         core.messages().send(sender, "&f/mtags grant <player> <tag> &7- permanently unlock a tag");
-        core.messages().send(sender, "&f/mtags revoke <player> <tag> &7- remove an internal unlock");
+        core.messages().send(sender, "&f/mtags revoke <player> <tag> &7- remove an direct permission");
         core.messages().send(sender, "&f/mtags clear <player> &7- clear a player's active tag");
         core.messages().send(sender, "&f/mtags list &7- list enabled tag ids");
         core.messages().send(sender, "&f/mtags reload &7- reload config and tags.yml");

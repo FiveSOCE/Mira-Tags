@@ -1,6 +1,6 @@
 name: ValkyriaTags
 provides: [MiraTags]
-version: 0.1.9
+version: 0.1.10
 main: com.valkyria.tags.ValkyriaTagsPlugin
 api-version: '1.21'
 authors: [FiveS]

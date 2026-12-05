@@ -4,7 +4,7 @@ import java.security.MessageDigest
 plugins { java }
 
 group = "com.valkyria"
-version = "0.1.9"
+version = "0.1.10"
 
 repositories {
     mavenCentral()

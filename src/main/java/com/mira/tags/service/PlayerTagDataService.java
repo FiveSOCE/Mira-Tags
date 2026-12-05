@@ -154,6 +154,15 @@ public final class PlayerTagDataService {
         catch (IOException ex) { plugin.getLogger().severe("Could not save playerdata.yml: " + ex.getMessage()); }
     }
 
+    public boolean permissionsMigrated(UUID playerId) {
+        return data.getBoolean(path(playerId, "permissions-migrated"), false);
+    }
+
+    public void markPermissionsMigrated(UUID playerId) {
+        data.set(path(playerId, "permissions-migrated"), true);
+        save();
+    }
+
     public File file() { return file; }
     private String path(UUID playerId, String child) { return "players." + playerId + "." + child; }
 }

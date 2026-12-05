@@ -46,7 +46,7 @@ public final class MilestoneTagService {
     public void sync(Player player) {
         for (MilestoneService.Milestone milestone : core.milestones().all(player.getUniqueId())) {
             String mapped = mappings.get(milestone.key());
-            if (mapped != null && data.grant(player.getUniqueId(), mapped)) {
+            if (mapped != null && tags.grant(player.getUniqueId(), mapped)) {
                 CosmeticsBridge.play(player, "tag_milestone_unlock");
             }
             if (milestone.key().startsWith("season.") && milestone.key().endsWith(".champion")) {
@@ -55,7 +55,7 @@ public final class MilestoneTagService {
                     String id = "season_" + parts[1] + "_champion";
                     ensureBuiltin("Season " + parts[1] + " Champion", "&b[Season " + parts[1] + "]");
                     String created = registry.ids().stream().filter(tag -> tag.equals(id)).findFirst().orElse(null);
-                    if (created != null && data.grant(player.getUniqueId(), created)) {
+                    if (created != null && tags.grant(player.getUniqueId(), created)) {
                         CosmeticsBridge.play(player, "tag_milestone_unlock");
                     }
                 }
@@ -65,7 +65,7 @@ public final class MilestoneTagService {
 
     public boolean grantTimed(Player player, String tagId, Duration duration) {
         if (registry.find(tagId).isEmpty()) return false;
-        boolean changed = data.grantTimed(player.getUniqueId(), tagId, duration);
+        boolean changed = tags.grantTimed(player.getUniqueId(), tagId, duration);
         tags.applyActive(player);
         return changed;
     }

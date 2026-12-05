@@ -8,7 +8,7 @@
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Download modern ValkyriaTags JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaTags_1.21.11-26.3.jar) |
 
 
-**Build status:** ValkyriaTags passed the configured modern compilation jobs and its renamed release asset was downloaded and verified in CI. In-game testing remains outstanding.
+**Build status:** v0.1.10 source updated; publication pending CI.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -34,9 +34,9 @@
 
 ## How MiraTags Works
 
-Tags are persistent definitions stored in `plugins/MiraTags/tags.yml`. Players open `/tags` to browse enabled tags, equip an unlocked tag or clear the currently equipped tag. Every tag entry uses a `NAME_TAG` item and the item name is the actual formatted suffix preview, including its configured colors and brackets, rather than the raw tag ID. Only one MiraTag can be active at a time. Player ownership and active selection are stored in `playerdata.yml`.
+Tags are persistent definitions stored in `plugins/MiraTags/tags.yml`. Players open `/tags` to browse enabled tags, equip an unlocked tag or clear the currently equipped tag. Every tag entry uses a `NAME_TAG` item and the item name is the actual formatted suffix preview, including its configured colors and brackets, rather than the raw tag ID. Only one MiraTag can be active at a time. Player ownership is held in LuckPerms; active selection and legacy migration state are stored in `playerdata.yml`.
 
-A tag can be unlocked by `default-unlocked: true`, an internal MiraTags grant, a timed grant, or the configured LuckPerms/Bukkit permission. In v0.1.5 every enabled tag is also synchronized into LuckPerms as a backing group named `miratag_<id>` containing its `miratags.tag.<id>` permission. Starter tags therefore exist in LuckPerms immediately on first boot instead of only existing inside `tags.yml`. When a player equips a tag, MiraTags applies it through the LuckPerms console command path at fixed weight `0` so chat/tab plugins that read LuckPerms metadata receive the selected tag in the expected suffix format.
+Tags are unlocked by direct LuckPerms user permissions, including timed permission nodes. Default unlocks and externally granted permissions remain supported. The selected tag is a user suffix at priority 0. No backing groups are created. Existing YAML grants are imported when players join; existing LuckPerms groups are not deleted automatically.
 
 Administrators can create tags in-game with `/mtags create <Tag Name>`. MiraTags then captures that administrator's next chat message privately as the tag format, cancels the chat broadcast, generates a persistent ID and backing permission such as `miratags.tag.king`, and immediately makes the tag available to the GUI/API. Typing `cancel` aborts the creation flow. Deleting a tag removes its MiraTags definition, internal grants and active selections but intentionally does not remove external LuckPerms assignments.
 
@@ -50,8 +50,8 @@ v0.1.5 adds MiraCore milestone-driven unlocks, timed tag ownership and seasonal 
 | `/mtags create <Tag Name>` | `miratags.admin` | Starts the two-step in-game tag creation flow. |
 | `/mtags add <Tag Name>` | `miratags.admin` | Legacy alias for tag creation. |
 | `/mtags delete <tag>` | `miratags.admin` | Deletes a persistent tag definition and clears MiraTags-owned grants/selections for it. |
-| `/mtags grant <player> <tag>` | `miratags.admin` | Grants permanent internal ownership of a tag. |
-| `/mtags revoke <player> <tag>` | `miratags.admin` | Revokes an internal tag grant. |
+| `/mtags grant <player> <tag>` | `miratags.admin` | Grants a permanent direct user permission of a tag. |
+| `/mtags revoke <player> <tag>` | `miratags.admin` | Revokes a direct user permission. |
 | `/mtags clear <player>` | `miratags.admin` | Clears the selected player's active tag. |
 | `/mtags list` | `miratags.admin` | Lists registered tag definitions. |
 | `/mtags reload` | `miratags.admin` | Reloads MiraTags configuration/data. |
@@ -72,18 +72,7 @@ Admin aliases: `/miratags`, `/mtags`, `/mtag`.
 
 ## Starter LuckPerms Links
 
-A fresh install creates/synchronizes the following LuckPerms-backed tag groups:
-
-- `miratag_og` -> `miratags.tag.og`
-- `miratag_grinder` -> `miratags.tag.grinder`
-- `miratag_pvp` -> `miratags.tag.pvp`
-- `miratag_builder` -> `miratags.tag.builder`
-- `miratag_collector` -> `miratags.tag.collector`
-- `miratag_lucky` -> `miratags.tag.lucky`
-- `miratag_veteran` -> `miratags.tag.veteran`
-- `miratag_gg` -> `miratags.tag.gg`
-
-New tags created in-game are synchronized to LuckPerms immediately as well.
+Existing miratag_* groups are legacy only. Review and migrate their memberships before deleting them.
 
 ## MiraCosmetics Audio Integration (0.1.6)
 

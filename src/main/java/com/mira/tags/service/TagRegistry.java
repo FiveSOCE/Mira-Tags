@@ -49,7 +49,8 @@ public final class TagRegistry {
 
             String displayName = tag.getString("display-name", "&f" + id);
             String suffix = tag.getString("suffix", " &7[" + id + "]");
-            String permission = tag.getString("permission", "").trim();
+            String permission = tag.getString("permission", "miratags.tag." + id).trim();
+            if (permission.isBlank()) permission = "miratags.tag." + id;
             boolean defaultUnlocked = tag.getBoolean("default-unlocked", false);
             int sortOrder = tag.getInt("sort-order", 100);
             List<String> description = new ArrayList<>(tag.getStringList("description"));
