@@ -90,7 +90,7 @@ public final class LuckPermsTagService {
             boolean direct = user.getNodes(NodeType.PERMISSION).stream().anyMatch(node ->
                     node.getKey().equalsIgnoreCase(tag.permission()) && node.getValue()
                             && node.getContexts().isEmpty() && !node.hasExpired());
-            if (!direct && !changePermission(id, tagId, playerData.expiresAt(id).orElse(null), false)) complete = false;
+            if (!direct && !changePermission(id, tagId, playerData.expiresAt(id, tagId).orElse(null), false)) complete = false;
         }
         if (complete) playerData.markPermissionsMigrated(id);
     }

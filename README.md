@@ -5,7 +5,7 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraTags_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/dev-1.18.2/MiraTags_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Download modern ValkyriaTags JAR](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaTags_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaTags_1.21.11-26.3.jar` | [Download previous JAR (v0.1.9; v0.1.10 pending CI)](https://github.com/FiveSOCE/Valkyria-Tags/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaTags_1.21.11-26.3.jar) |
 
 
 **Build status:** v0.1.10 source updated; publication pending CI.
@@ -80,7 +80,7 @@ MiraCosmetics audio hooks cover tag equip/remove, normal unlocks and milestone/s
 
 ## LuckPerms Equip Hotfix (0.1.7)
 
-Tag selection from `/tags` now applies the selected tag through LuckPerms as a console-level suffix command:
+Tag selection from `/tags` writes a suffix node directly to the player's LuckPerms user via the API. The equivalent manual command is:
 
 ```text
 lp user <username> meta addsuffix 0 "<suffix>"
@@ -92,12 +92,12 @@ When changing or clearing tags, MiraTags removes only suffix nodes that match kn
 
 ## Idempotent Suffix Reconciliation (0.1.8)
 
-MiraTags still performs its periodic reconciliation pass so timed/expired tag state can be corrected, but it no longer blindly re-runs the LuckPerms suffix command every pass.
+MiraTags still performs its periodic reconciliation pass so timed/expired tag state can be corrected, but it no longer blindly rewrites the LuckPerms suffix every pass.
 
 Before applying an active tag, MiraTags now checks the player's LuckPerms suffix nodes for the exact selected MiraTag value at weight `0`.
 
 - if the correct suffix already exists, MiraTags does nothing
-- clicking a new tag runs the console `addsuffix` command once
+- clicking a new tag writes the selected suffix node through the LuckPerms API
 - if another system removes or changes the expected suffix later, MiraTags can repair it on a future reconciliation pass
 
 This removes repeated LuckPerms command spam while keeping timed-tag cleanup and state repair working.
